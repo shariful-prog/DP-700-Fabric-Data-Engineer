@@ -1,0 +1,27 @@
+# MkDocs output directory
+site/
+
+# Temporary / Cache files
+.cache/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Python environment files
+__pycache__/
+*.py[cod]
+*$py.class
+*.env
+*.venv
+venv/
+ENV/
+env/
+
+# Editor / OS settings
+.DS_Store
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
