@@ -1,8 +1,11 @@
 # DP-700 Fabric Data Engineer Study Hub
 
-Welcome to the **DP-700 Fabric Data Engineer Study Hub**! This repository is a structured, minimal, and high-performance learning companion designed to help you prepare for and pass the **Microsoft DP-700 Certification Exam: Implementing Data Engineering Solutions Using Microsoft Fabric**.
+Welcome to the **DP-700 Fabric Data Engineer Study Hub**! This repository is an open-source, search-optimized, and distraction-free study guide designed to help you prepare for the **Microsoft DP-700 Certification Exam: Implementing Data Engineering Solutions Using Microsoft Fabric**.
 
-The platform is built using **MkDocs** and the **Material for MkDocs** theme, custom-tailored with a premium, distraction-free layout (with sidebar navigation removed and a centered, highly readable reading canvas).
+> [!IMPORTANT]
+> **Disclaimer:** These study notes and resources are based solely on the official [Microsoft Learn Fabric Data Engineer Associate Certification Path](https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/?practice-assessment-type=certification). This repository is an unofficial community-led study guide.
+
+The site is built using **MkDocs** and the **Material for MkDocs** theme, custom-tailored with a premium, distraction-free layout (with sidebar navigation removed and a centered, highly readable reading canvas).
 
 ---
 
