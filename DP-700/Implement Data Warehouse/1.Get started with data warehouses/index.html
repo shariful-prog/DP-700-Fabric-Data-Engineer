@@ -1,0 +1,1578 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Professional learning platform for Microsoft DP-700 — Implementing Data Engineering Solutions Using Microsoft Fabric">
+      
+      
+        <meta name="author" content="Learning Hub">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>1.Get started with data warehouses - DP-700 Fabric Data Engineer Associate</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20448%20512%22%3E%3C%21--%21%20Font%20Awesome%20Free%207.1.0%20by%20%40fontawesome%20-%20https%3A//fontawesome.com%20License%20-%20https%3A//fontawesome.com/license/free%20%28Icons%3A%20CC%20BY%204.0%2C%20Fonts%3A%20SIL%20OFL%201.1%2C%20Code%3A%20MIT%20License%29%20Copyright%202025%20Fonticons%2C%20Inc.--%3E%3Cpath%20d%3D%22M64%20480c-35.3%200-64-28.7-64-64V96c0-35.3%2028.7-64%2064-64h320c35.3%200%2064%2028.7%2064%2064v213.5c0%2017-6.7%2033.3-18.7%2045.3L322.7%20461.3c-12%2012-28.3%2018.7-45.3%2018.7zm325.5-176H296c-13.3%200-24%2010.7-24%2024v93.5z%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20384%20512%22%3E%3C%21--%21%20Font%20Awesome%20Free%207.1.0%20by%20%40fontawesome%20-%20https%3A//fontawesome.com%20License%20-%20https%3A//fontawesome.com/license/free%20%28Icons%3A%20CC%20BY%204.0%2C%20Fonts%3A%20SIL%20OFL%201.1%2C%20Code%3A%20MIT%20License%29%20Copyright%202025%20Fonticons%2C%20Inc.--%3E%3Cpath%20d%3D%22M292.9%20384c7.3-22.3%2021.9-42.5%2038.4-59.9C364%20289.7%20384%20243.2%20384%20192%20384%2086%20298%200%20192%200S0%2086%200%20192c0%2051.2%2020%2097.7%2052.7%20132.1%2016.5%2017.4%2031.2%2037.6%2038.4%2059.9h201.7zm-4.9%2048H96v16c0%2044.2%2035.8%2080%2080%2080h32c44.2%200%2080-35.8%2080-80zM184%20112c-39.8%200-72%2032.2-72%2072%200%2013.3-10.7%2024-24%2024s-24-10.7-24-24c0-66.3%2053.7-120%20120-120%2013.3%200%2024%2010.7%2024%2024s-10.7%2024-24%2024%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3C%21--%21%20Font%20Awesome%20Free%207.1.0%20by%20%40fontawesome%20-%20https%3A//fontawesome.com%20License%20-%20https%3A//fontawesome.com/license/free%20%28Icons%3A%20CC%20BY%204.0%2C%20Fonts%3A%20SIL%20OFL%201.1%2C%20Code%3A%20MIT%20License%29%20Copyright%202025%20Fonticons%2C%20Inc.--%3E%3Cpath%20d%3D%22M256%200c14.7%200%2028.2%208.1%2035.2%2021l216%20400c6.7%2012.4%206.4%2027.4-.8%2039.5S486.1%20480%20472%20480H40c-14.1%200-27.2-7.4-34.4-19.5s-7.5-27.1-.8-39.5l216-400c7-12.9%2020.5-21%2035.2-21m0%20352a32%2032%200%201%200%200%2064%2032%2032%200%201%200%200-64m0-192c-18.2%200-32.7%2015.5-31.4%2033.7l7.4%20104c.9%2012.5%2011.4%2022.3%2023.9%2022.3%2012.6%200%2023-9.7%2023.9-22.3l7.4-104c1.3-18.2-13.1-33.7-31.4-33.7z%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20448%20512%22%3E%3C%21--%21%20Font%20Awesome%20Free%207.1.0%20by%20%40fontawesome%20-%20https%3A//fontawesome.com%20License%20-%20https%3A//fontawesome.com/license/free%20%28Icons%3A%20CC%20BY%204.0%2C%20Fonts%3A%20SIL%20OFL%201.1%2C%20Code%3A%20MIT%20License%29%20Copyright%202025%20Fonticons%2C%20Inc.--%3E%3Cpath%20d%3D%22M288%200H128c-17.7%200-32%2014.3-32%2032s14.3%2032%2032%2032v151.5L7.5%20426.3C2.6%20435%200%20444.7%200%20454.7%200%20486.4%2025.6%20512%2057.3%20512h333.4c31.6%200%2057.3-25.6%2057.3-57.3%200-10-2.6-19.8-7.5-28.4L320%20215.5V64c17.7%200%2032-14.3%2032-32S337.7%200%20320%200zm-96%20215.5V64h64v151.5c0%2011.1%202.9%2022.1%208.4%2031.8L306%20320H142l41.6-72.7c5.5-9.7%208.4-20.6%208.4-31.8%22/%3E%3C/svg%3E');}</style>
+
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#microsoft-fabric-data-warehouse" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="DP-700 Fabric Data Engineer Associate" class="md-header__button md-logo" aria-label="DP-700 Fabric Data Engineer Associate" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            DP-700 Fabric Data Engineer Associate
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1.Get started with data warehouses
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="deep-purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="deep-purple"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="DP-700 Fabric Data Engineer Associate" class="md-nav__button md-logo" aria-label="DP-700 Fabric Data Engineer Associate" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg>
+
+    </a>
+    DP-700 Fabric Data Engineer Associate
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#microsoft-fabric-data-warehouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Microsoft Fabric Data Warehouse
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-a-modern-data-warehouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building a Modern Data Warehouse
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-warehouse-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Warehouse Design
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dimensional-modeling-in-a-data-warehouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dimensional Modeling in a Data Warehouse
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keys-in-dimension-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keys in Dimension Tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#special-types-of-dimension-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Special Types of Dimension Tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dimensional-modeling-in-data-warehousing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dimensional Modeling in Data Warehousing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creating-a-data-warehouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating a Data Warehouse
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-ingestion-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Ingestion Options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creating-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating Tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#using-staging-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using Staging Tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#understanding-table-clones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Understanding Table Clones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#querying-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Querying Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reusable-data-objects-transformation-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reusable Data Objects (Transformation Layer)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-modeling-in-microsoft-fabric-warehouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Modeling in Microsoft Fabric Warehouse
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#measures-standardized-business-calculations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measures: Standardized Business Calculations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-a-semantic-model-for-power-bi-reporting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a Semantic Model for Power BI Reporting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#secure-and-monitor-a-microsoft-fabric-data-warehouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Secure and Monitor a Microsoft Fabric Data Warehouse
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#monitoring-a-fabric-data-warehouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitoring a Fabric Data Warehouse
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>1.Get started with data warehouses</h1>
+
+<h3 id="microsoft-fabric-data-warehouse">Microsoft Fabric Data Warehouse<a class="headerlink" href="#microsoft-fabric-data-warehouse" title="Permanent link">&para;</a></h3>
+<p>A <strong>Microsoft Fabric Data Warehouse</strong> is a fully managed, enterprise-scale relational database built on <strong>OneLake</strong>. It provides full transactional <strong>T-SQL</strong> capabilities, including:</p>
+<h4 id="data-definition-language-ddl">Data Definition Language (DDL)<a class="headerlink" href="#data-definition-language-ddl" title="Permanent link">&para;</a></h4>
+<ul>
+<li>CREATE</li>
+<li>ALTER</li>
+<li>DROP</li>
+</ul>
+<h4 id="data-manipulation-language-dml">Data Manipulation Language (DML)<a class="headerlink" href="#data-manipulation-language-dml" title="Permanent link">&para;</a></h4>
+<ul>
+<li>INSERT</li>
+<li>UPDATE</li>
+<li>DELETE</li>
+<li>MERGE</li>
+</ul>
+<p>The warehouse is fully <strong>ACID-compliant</strong>, ensuring data consistency, reliability, and transactional integrity.</p>
+<p>Because data is stored in <strong>open Delta format</strong> on <strong>OneLake</strong>, other Microsoft Fabric workloads can access the same data without duplication, enabling a unified analytics ecosystem.</p>
+<p>Using familiar <strong>T-SQL</strong>, you can:</p>
+<ul>
+<li>Create and manage tables</li>
+<li>Load and transform data</li>
+<li>Build views and stored procedures</li>
+<li>Query and analyze large datasets</li>
+</ul>
+<hr />
+<h3 id="building-a-modern-data-warehouse">Building a Modern Data Warehouse<a class="headerlink" href="#building-a-modern-data-warehouse" title="Permanent link">&para;</a></h3>
+<p>A modern data warehouse solution typically involves the following stages:</p>
+<h4 id="data-ingestion">Data Ingestion<a class="headerlink" href="#data-ingestion" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Moving data from source systems into the warehouse.</li>
+</ul>
+<h4 id="data-storage">Data Storage<a class="headerlink" href="#data-storage" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Storing data in a format optimized for analytical workloads.</li>
+</ul>
+<h4 id="data-processing">Data Processing<a class="headerlink" href="#data-processing" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Transforming and preparing data so it is ready for consumption by analytical tools and business users.</li>
+</ul>
+<h4 id="data-analysis-and-delivery">Data Analysis and Delivery<a class="headerlink" href="#data-analysis-and-delivery" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Analyzing data to generate insights.</li>
+<li>Delivering insights through reports, dashboards, and analytical applications.</li>
+</ul>
+<h4 id="key-capabilities">Key Capabilities<a class="headerlink" href="#key-capabilities" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Full T-SQL support</strong> – Write DDL and DML statements, including MERGE for upsert scenarios, using familiar SQL Server syntax.</li>
+<li><strong>Fully managed</strong> – No infrastructure to configure. Compute scales automatically and independently from storage.</li>
+<li><strong>OneLake integration</strong> – Warehouse data is stored in Delta format and accessible by other Fabric workloads without duplication.</li>
+<li><strong>Cross-database querying</strong> – Query data across warehouses and lakehouses without copying data. Use three-part naming (<code>database.schema.table</code>) to join warehouse tables with lakehouse tables in a single query.</li>
+<li><strong>Familiar tooling</strong> – Connect using SSMS, Azure Data Studio, or any SQL client through standard TDS connections.</li>
+<li><strong>Copilot assistance</strong> – Generate SQL queries from natural language, receive code completion suggestions, and explain or fix existing queries.</li>
+</ul>
+<hr />
+<h3 id="data-warehouse-design">Data Warehouse Design<a class="headerlink" href="#data-warehouse-design" title="Permanent link">&para;</a></h3>
+<p>Data warehouses contain tables organized in a schema optimized for <strong>multidimensional modeling</strong>.</p>
+<p>In this approach, numerical data related to business events is grouped and analyzed through different attributes or dimensions.</p>
+<h4 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h4>
+<p>A sales organization might analyze:</p>
+<ul>
+<li>Total sales amount</li>
+<li>Number of orders</li>
+</ul>
+<p>These metrics can be examined across dimensions such as:</p>
+<ul>
+<li>Date</li>
+<li>Store</li>
+<li>Product</li>
+<li>Customer</li>
+<li>Region</li>
+</ul>
+<p>For example, you can analyze the total amount paid for sales orders that occurred:</p>
+<ul>
+<li>On a specific date</li>
+<li>At a particular store</li>
+<li>Within a certain region</li>
+<li>For a specific product category</li>
+</ul>
+<p>This multidimensional approach enables efficient business intelligence and analytical reporting.</p>
+<hr />
+<h3 id="dimensional-modeling-in-a-data-warehouse">Dimensional Modeling in a Data Warehouse<a class="headerlink" href="#dimensional-modeling-in-a-data-warehouse" title="Permanent link">&para;</a></h3>
+<p>To support efficient analysis of large volumes of data, warehouse tables are organized into two main types:</p>
+<ul>
+<li><strong>Fact Tables</strong></li>
+<li><strong>Dimension Tables</strong></li>
+</ul>
+<h4 id="fact-tables">Fact Tables<a class="headerlink" href="#fact-tables" title="Permanent link">&para;</a></h4>
+<p>Fact tables contain the <strong>quantitative</strong> or <strong>numerical</strong> data that organizations want to analyze.</p>
+<p>Characteristics:</p>
+<ul>
+<li>Contain a large number of rows</li>
+<li>Store measurable business events and transactions</li>
+<li>Serve as the primary source of analytical data</li>
+</ul>
+<h5 id="example_1">Example<a class="headerlink" href="#example_1" title="Permanent link">&para;</a></h5>
+<p>A sales fact table might store:</p>
+<ul>
+<li>Total sales amount</li>
+<li>Quantity sold</li>
+<li>Discount amount</li>
+<li>Profit</li>
+</ul>
+<p>For example, a fact table could record the total amount paid for sales orders that occurred on a specific date or at a particular store.</p>
+<h4 id="dimension-tables">Dimension Tables<a class="headerlink" href="#dimension-tables" title="Permanent link">&para;</a></h4>
+<p>Dimension tables contain descriptive information that provides context to the data stored in fact tables.</p>
+<p>Characteristics:</p>
+<ul>
+<li>Contain fewer rows than fact tables</li>
+<li>Describe business entities and attributes</li>
+<li>Enable users to filter, group, and analyze facts from different perspectives</li>
+</ul>
+<h5 id="example_2">Example<a class="headerlink" href="#example_2" title="Permanent link">&para;</a></h5>
+<p>A customer dimension table might contain:</p>
+<ul>
+<li>Customer ID</li>
+<li>Customer Name</li>
+<li>City</li>
+<li>Country</li>
+<li>Customer Segment</li>
+</ul>
+<p>This information helps analysts understand who placed the sales orders recorded in the fact table.</p>
+<hr />
+<h3 id="keys-in-dimension-tables">Keys in Dimension Tables<a class="headerlink" href="#keys-in-dimension-tables" title="Permanent link">&para;</a></h3>
+<p>Dimension tables commonly contain two types of keys:</p>
+<ul>
+<li><strong>Surrogate Key</strong></li>
+<li><strong>Alternate Key</strong></li>
+</ul>
+<h4 id="surrogate-key">Surrogate Key<a class="headerlink" href="#surrogate-key" title="Permanent link">&para;</a></h4>
+<p>A surrogate key is a unique identifier generated specifically for the data warehouse.</p>
+<p>Characteristics:</p>
+<ul>
+<li>Usually an integer value</li>
+<li>Generated automatically by the data warehouse</li>
+<li>Has no business meaning</li>
+<li>Remains stable even if source system values change</li>
+</ul>
+<h5 id="example_3">Example<a class="headerlink" href="#example_3" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>CustomerKey (Surrogate Key)</th>
+<th>CustomerID (Alternate Key)</th>
+<th>Customer Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>101</td>
+<td>CUST-001</td>
+<td>John Smith</td>
+</tr>
+<tr>
+<td>102</td>
+<td>CUST-002</td>
+<td>Sarah Khan</td>
+</tr>
+</tbody>
+</table>
+<h4 id="alternate-key">Alternate Key<a class="headerlink" href="#alternate-key" title="Permanent link">&para;</a></h4>
+<p>An alternate key (also known as a <strong>business key</strong> or <strong>natural key</strong>) is an identifier that originates from the source transactional system.</p>
+<p>Characteristics:</p>
+<ul>
+<li>Has business meaning</li>
+<li>Used by operational systems</li>
+<li>Helps identify records in the source system</li>
+<li>Supports traceability between warehouse and source data</li>
+</ul>
+<p>Examples:</p>
+<ul>
+<li>Customer ID</li>
+<li>Product Code</li>
+<li>Employee Number</li>
+<li>Order Number</li>
+</ul>
+<p>In the previous example, <strong>CustomerID</strong> is the alternate key.</p>
+<blockquote>
+<p>Both surrogate and alternate keys are required because they serve different purposes in a data warehouse.</p>
+</blockquote>
+<hr />
+<h3 id="special-types-of-dimension-tables">Special Types of Dimension Tables<a class="headerlink" href="#special-types-of-dimension-tables" title="Permanent link">&para;</a></h3>
+<h4 id="1-time-dimension">1. Time Dimension<a class="headerlink" href="#1-time-dimension" title="Permanent link">&para;</a></h4>
+<p>A time dimension provides structured information about when an event occurred.</p>
+<p>It does not store events or measurements; it only provides context for analyzing facts over time.</p>
+<h5 id="purpose">Purpose<a class="headerlink" href="#purpose" title="Permanent link">&para;</a></h5>
+<ul>
+<li>Analyze data across different time periods</li>
+<li>Filter and group fact data</li>
+</ul>
+<h5 id="typical-columns">Typical Columns<a class="headerlink" href="#typical-columns" title="Permanent link">&para;</a></h5>
+<ul>
+<li>DateKey</li>
+<li>Date</li>
+<li>Day</li>
+<li>Month</li>
+<li>Quarter</li>
+<li>Year</li>
+</ul>
+<h5 id="example_4">Example<a class="headerlink" href="#example_4" title="Permanent link">&para;</a></h5>
+<p><strong>Time Dimension Table</strong></p>
+<table>
+<thead>
+<tr>
+<th>DateKey</th>
+<th>Date</th>
+<th>Day</th>
+<th>Month</th>
+<th>Quarter</th>
+<th>Year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20260101</td>
+<td>2026-01-01</td>
+<td>Thu</td>
+<td>Jan</td>
+<td>Q1</td>
+<td>2026</td>
+</tr>
+<tr>
+<td>20260102</td>
+<td>2026-01-02</td>
+<td>Fri</td>
+<td>Jan</td>
+<td>Q1</td>
+<td>2026</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fact Table (Sales)</strong></p>
+<table>
+<thead>
+<tr>
+<th>SalesID</th>
+<th>DateKey</th>
+<th>Product</th>
+<th>SalesAmount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>20260101</td>
+<td>A</td>
+<td>500</td>
+</tr>
+<tr>
+<td>2</td>
+<td>20260102</td>
+<td>B</td>
+<td>700</td>
+</tr>
+</tbody>
+</table>
+<p>The fact table stores the transaction, while the time dimension explains <strong>when</strong> it happened.</p>
+<h4 id="2-slowly-changing-dimensions-scd">2. Slowly Changing Dimensions (SCD)<a class="headerlink" href="#2-slowly-changing-dimensions-scd" title="Permanent link">&para;</a></h4>
+<p>A <strong>Slowly Changing Dimension (SCD)</strong> tracks how descriptive attributes change over time while preserving history.</p>
+<h5 id="purpose_1">Purpose<a class="headerlink" href="#purpose_1" title="Permanent link">&para;</a></h5>
+<ul>
+<li>Maintain historical accuracy</li>
+<li>Track changes to dimension attributes over time</li>
+</ul>
+<h5 id="common-changes">Common Changes<a class="headerlink" href="#common-changes" title="Permanent link">&para;</a></h5>
+<ul>
+<li>Address changes</li>
+<li>Price changes</li>
+<li>Region changes</li>
+<li>Product category updates</li>
+<li>Customer status changes</li>
+</ul>
+<hr />
+<h3 id="dimensional-modeling-in-data-warehousing">Dimensional Modeling in Data Warehousing<a class="headerlink" href="#dimensional-modeling-in-data-warehousing" title="Permanent link">&para;</a></h3>
+<p>In most transactional databases used in business applications, data is normalized to reduce duplication and improve consistency.</p>
+<p>However, in a data warehouse, dimension data is often denormalized. This is done to:</p>
+<ul>
+<li>Reduce the number of joins</li>
+<li>Improve query performance</li>
+<li>Simplify data analysis</li>
+</ul>
+<p>A data warehouse uses a star schema, in which a fact table relates directly to the dimension tables</p>
+<h4 id="star-schema-example">Star Schema Example<a class="headerlink" href="#star-schema-example" title="Permanent link">&para;</a></h4>
+<p>A sales fact table records transactions:</p>
+<ul>
+<li>A sale happens on 2026-01-01</li>
+<li>Product: Laptop</li>
+<li>Customer: Rahul</li>
+<li>Revenue: 50,000</li>
+</ul>
+<p>The fact table stores only the numbers and keys:</p>
+<ul>
+<li>DateKey = 20260101</li>
+<li>ProductKey = 10</li>
+<li>CustomerKey = 101</li>
+<li>SalesAmount = 50,000</li>
+</ul>
+<p>Dimension tables provide context:</p>
+<ul>
+<li>Time Dimension: 2026-01-01 → Jan, Q1, 2026</li>
+<li>Customer Dimension: Rahul → Dhaka → Bangladesh</li>
+<li>Product Dimension: Laptop → Electronics</li>
+</ul>
+<p>✔ Fact table connects directly to all dimensions → star schema</p>
+<h4 id="using-dimension-attributes-different-levels">Using Dimension Attributes (Different Levels)<a class="headerlink" href="#using-dimension-attributes-different-levels" title="Permanent link">&para;</a></h4>
+<p>From the same Customer dimension, you can analyze sales at different levels:</p>
+<ul>
+<li>Total sales by customer (Rahul)</li>
+<li>Total sales by city (Dhaka)</li>
+<li>Total sales by country (Bangladesh)</li>
+</ul>
+<p>👉 All levels exist inside the same dimension table, so no extra joins to new tables are needed.</p>
+<h4 id="snowflake-schema-example">Snowflake Schema Example<a class="headerlink" href="#snowflake-schema-example" title="Permanent link">&para;</a></h4>
+<p>Now the Product dimension is broken into multiple related tables:</p>
+<ul>
+<li>Product: Laptop</li>
+<li>Category: Electronics</li>
+<li>Department: Technology</li>
+</ul>
+<p>👉 Instead of storing everything in one table:</p>
+<ul>
+<li>Product table links to Category table</li>
+<li>Category table links to Department table</li>
+</ul>
+<p>✔ This creates a layered structure (branching design) → snowflake schema</p>
+<hr />
+<h3 id="creating-a-data-warehouse">Creating a Data Warehouse<a class="headerlink" href="#creating-a-data-warehouse" title="Permanent link">&para;</a></h3>
+<p>You can create a warehouse from:</p>
+<ul>
+<li>The Fabric Create Hub</li>
+<li>An existing Fabric Workspace</li>
+</ul>
+<p>After creation, the warehouse starts as an empty database where you can add:</p>
+<ul>
+<li>Tables</li>
+<li>Views</li>
+<li>Stored Procedures</li>
+<li>Other database objects</li>
+</ul>
+<hr />
+<h3 id="data-ingestion-options">Data Ingestion Options<a class="headerlink" href="#data-ingestion-options" title="Permanent link">&para;</a></h3>
+<p>Fabric supports multiple methods for loading data.</p>
+<h4 id="copy-into">COPY INTO<a class="headerlink" href="#copy-into" title="Permanent link">&para;</a></h4>
+<p>Bulk loads files into warehouse tables.</p>
+<p>Supported formats:</p>
+<ul>
+<li>CSV</li>
+<li>Parquet</li>
+</ul>
+<h5 id="example_5">Example<a class="headerlink" href="#example_5" title="Permanent link">&para;</a></h5>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">COPY</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">Region</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">FROM</span><span class="w"> </span><span class="s1">&#39;https://mystorageaccount.blob.core.windows.net/data/Region.csv&#39;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">WITH</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">FILE_TYPE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;CSV&#39;</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">CREDENTIAL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">        </span><span class="k">IDENTITY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Shared Access Signature&#39;</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">        </span><span class="n">SECRET</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;xxx&#39;</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="p">),</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="n">FIRSTROW</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">)</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">GO</span>
+</span></code></pre></div>
+<h4 id="openrowset">OPENROWSET<a class="headerlink" href="#openrowset" title="Permanent link">&para;</a></h4>
+<p>Query files directly from:</p>
+<ul>
+<li>Azure Storage</li>
+<li>OneLake</li>
+</ul>
+<p>without creating tables first.</p>
+<p>Useful for:</p>
+<ul>
+<li>Ad-hoc analysis</li>
+<li>Data exploration</li>
+<li>Temporary ingestion</li>
+</ul>
+<h4 id="pipelines-and-dataflows">Pipelines and Dataflows<a class="headerlink" href="#pipelines-and-dataflows" title="Permanent link">&para;</a></h4>
+<p>Use:</p>
+<ul>
+<li>Data Factory Pipelines</li>
+<li>Dataflows Gen2</li>
+</ul>
+<p>for orchestrated data movement and transformation.</p>
+<h4 id="cross-database-queries">Cross-Database Queries<a class="headerlink" href="#cross-database-queries" title="Permanent link">&para;</a></h4>
+<p>Access lakehouse tables directly from the warehouse without copying data.</p>
+<p>Benefits:</p>
+<ul>
+<li>No duplicated storage</li>
+<li>Real-time access</li>
+<li>Simpler architecture</li>
+</ul>
+<hr />
+<h3 id="creating-tables">Creating Tables<a class="headerlink" href="#creating-tables" title="Permanent link">&para;</a></h3>
+<p>Tables are created using standard T-SQL.</p>
+<h4 id="dimension-table-example">Dimension Table Example<a class="headerlink" href="#dimension-table-example" title="Permanent link">&para;</a></h4>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">DimCustomer</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="p">(</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="n">CustomerKey</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="n">CustomerAltKey</span><span class="w"> </span><span class="n">NVARCHAR</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="n">CustomerName</span><span class="w"> </span><span class="n">NVARCHAR</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="n">Region</span><span class="w"> </span><span class="n">NVARCHAR</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">);</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="k">GO</span>
+</span></code></pre></div>
+<h4 id="fact-table-example">Fact Table Example<a class="headerlink" href="#fact-table-example" title="Permanent link">&para;</a></h4>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">FactSales</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="p">(</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="n">SalesKey</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="n">CustomerKey</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="n">ProductKey</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="n">DateKey</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="n">SalesAmount</span><span class="w"> </span><span class="nb">DECIMAL</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="n">Quantity</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">);</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">GO</span>
+</span></code></pre></div>
+<h4 id="data-type-recommendations">Data Type Recommendations<a class="headerlink" href="#data-type-recommendations" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Data Type</th>
+<th>Recommended Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INT</td>
+<td>Keys and identifiers</td>
+</tr>
+<tr>
+<td>NVARCHAR</td>
+<td>Text and Unicode characters</td>
+</tr>
+<tr>
+<td>DECIMAL</td>
+<td>Financial and monetary values</td>
+</tr>
+<tr>
+<td>DATE/DATETIME</td>
+<td>Date and time values</td>
+</tr>
+</tbody>
+</table>
+<p>Choose data types that balance precision, performance, and storage efficiency.</p>
+<hr />
+<h3 id="using-staging-tables">Using Staging Tables<a class="headerlink" href="#using-staging-tables" title="Permanent link">&para;</a></h3>
+<p>A common warehouse design pattern is to load raw source data into staging tables before transforming it into fact and dimension tables.</p>
+<h4 id="benefits">Benefits<a class="headerlink" href="#benefits" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Preserves source data</li>
+<li>Simplifies transformations</li>
+<li>Supports data validation</li>
+<li>Improves troubleshooting</li>
+</ul>
+<h4 id="typical-process">Typical Process<a class="headerlink" href="#typical-process" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Load raw data into staging tables.</li>
+<li>Apply business rules.</li>
+<li>Perform lookups.</li>
+<li>Populate fact and dimension tables.</li>
+</ul>
+<h4 id="example_6">Example<a class="headerlink" href="#example_6" title="Permanent link">&para;</a></h4>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">FactSales</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="p">(</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">SalesKey</span><span class="p">,</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="n">CustomerKey</span><span class="p">,</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="n">ProductKey</span><span class="p">,</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="n">DateKey</span><span class="p">,</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="n">SalesAmount</span><span class="p">,</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="n">Quantity</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="p">)</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="k">SELECT</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">    </span><span class="n">s</span><span class="p">.</span><span class="n">OrderID</span><span class="p">,</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">    </span><span class="k">c</span><span class="p">.</span><span class="n">CustomerKey</span><span class="p">,</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">    </span><span class="n">p</span><span class="p">.</span><span class="n">ProductKey</span><span class="p">,</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">    </span><span class="n">d</span><span class="p">.</span><span class="n">DateKey</span><span class="p">,</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">    </span><span class="n">s</span><span class="p">.</span><span class="n">Amount</span><span class="p">,</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">    </span><span class="n">s</span><span class="p">.</span><span class="n">Qty</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="k">FROM</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">StgSales</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">s</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="k">INNER</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">DimCustomer</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">c</span>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">CustomerID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">CustomerAltKey</span>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="k">INNER</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">DimProduct</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">p</span>
+</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">ProductID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">ProductAltKey</span>
+</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="k">INNER</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">DimDate</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">d</span>
+</span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">OrderDate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">DateValue</span><span class="p">;</span>
+</span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="k">GO</span>
+</span></code></pre></div>
+<p>This process transforms transactional data into a dimensional model optimized for analytics.</p>
+<hr />
+<h3 id="understanding-table-clones">Understanding Table Clones<a class="headerlink" href="#understanding-table-clones" title="Permanent link">&para;</a></h3>
+<p>Fabric Data Warehouse supports <strong>Zero-Copy Table Clones</strong>.</p>
+<p>A clone copies only:</p>
+<ul>
+<li>Table metadata</li>
+<li>Schema definitions</li>
+</ul>
+<p>The underlying Delta files remain shared in OneLake.</p>
+<h4 id="benefits_1">Benefits<a class="headerlink" href="#benefits_1" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Minimal storage consumption</li>
+<li>Fast creation</li>
+<li>Easy testing and development</li>
+<li>Point-in-time preservation</li>
+<li>Recovery from failed deployments</li>
+</ul>
+<h4 id="example_7">Example<a class="headerlink" href="#example_7" title="Permanent link">&para;</a></h4>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">Employee</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">AS</span><span class="w"> </span><span class="n">CLONE</span><span class="w"> </span><span class="k">OF</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">EmployeeUSA</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Since the underlying data isn't duplicated, clones provide a highly efficient way to create temporary or historical copies of tables.</p>
+<hr />
+<h3 id="querying-data">Querying Data<a class="headerlink" href="#querying-data" title="Permanent link">&para;</a></h3>
+<p>A Fabric data warehouse provides tools to query, transform, and reuse data efficiently.</p>
+<h4 id="sql-query-editor-t-sql-based">SQL Query Editor (T-SQL based)<a class="headerlink" href="#sql-query-editor-t-sql-based" title="Permanent link">&para;</a></h4>
+<p>A code-based editor used to write standard SQL queries.</p>
+<p>Key features:</p>
+<ul>
+<li>IntelliSense (auto suggestions)</li>
+<li>Syntax highlighting</li>
+<li>Error detection</li>
+<li>Copilot support (natural language → SQL)</li>
+</ul>
+<p>Use case:</p>
+<ul>
+<li>Complex queries</li>
+<li>Joining fact and dimension tables</li>
+<li>Full control over data analysis</li>
+</ul>
+<h4 id="visual-query-editor-no-code">Visual Query Editor (No-code)<a class="headerlink" href="#visual-query-editor-no-code" title="Permanent link">&para;</a></h4>
+<p>A drag-and-drop interface for building queries visually.</p>
+<p>How it works:</p>
+<ul>
+<li>Drag tables onto a canvas</li>
+<li>Add filters, joins, and transformations using menus</li>
+</ul>
+<p>Use case:</p>
+<ul>
+<li>Beginners</li>
+<li>Fast data exploration</li>
+<li>No SQL required</li>
+</ul>
+<hr />
+<h3 id="reusable-data-objects-transformation-layer">Reusable Data Objects (Transformation Layer)<a class="headerlink" href="#reusable-data-objects-transformation-layer" title="Permanent link">&para;</a></h3>
+<p>These are used to standardize and automate data logic.</p>
+<h4 id="views">Views<a class="headerlink" href="#views" title="Permanent link">&para;</a></h4>
+<p>A view is a saved SQL query that behaves like a virtual table.</p>
+<p>Purpose:</p>
+<ul>
+<li>Simplify complex queries</li>
+<li>Standardize reporting logic</li>
+<li>Combine fact and dimension tables</li>
+<li>Provide consistent data access</li>
+</ul>
+<p>Example use:</p>
+<ul>
+<li>Sales by region</li>
+<li>Pre-joined reporting datasets</li>
+</ul>
+<p>👉 Views do not store data — they only store the query logic.</p>
+<h4 id="stored-procedures">Stored Procedures<a class="headerlink" href="#stored-procedures" title="Permanent link">&para;</a></h4>
+<p>A stored procedure is a saved set of SQL commands that runs on demand.</p>
+<p>Purpose:</p>
+<ul>
+<li>Automate repeated tasks</li>
+<li>Apply business rules</li>
+<li>Load or transform data (e.g., staging → final tables)</li>
+</ul>
+<p>Example use:</p>
+<ul>
+<li>Refreshing sales data daily</li>
+<li>Applying data cleaning rules</li>
+<li>Batch processing</li>
+</ul>
+<p>👉 Stored procedures can modify data and perform operations.</p>
+<hr />
+<h3 id="data-modeling-in-microsoft-fabric-warehouse">Data Modeling in Microsoft Fabric Warehouse<a class="headerlink" href="#data-modeling-in-microsoft-fabric-warehouse" title="Permanent link">&para;</a></h3>
+<p>Data modeling helps users understand and analyze data without needing to figure out table relationships, write complex joins, or interpret technical column names. It embeds structure, business logic, and documentation into the warehouse, making reporting and analytics more consistent and reliable.</p>
+<h4 id="prepare-data-for-consumption">Prepare Data for Consumption<a class="headerlink" href="#prepare-data-for-consumption" title="Permanent link">&para;</a></h4>
+<p>Before building relationships, the warehouse should be made user-friendly. Raw tables often contain staging tables, surrogate keys, ETL flags, and technical column names that are useful for data processing but not for business users.</p>
+<p>To improve the experience:</p>
+<ul>
+<li>Hide internal objects such as staging tables and ETL artifacts.</li>
+<li>Rename technical columns with business-friendly names (for example, CustRgn → Customer Region).</li>
+<li>Add descriptions to tables and columns so users understand the data without external documentation.</li>
+</ul>
+<p>These improvements also help Power BI Copilot and Fabric IQ better understand and answer natural language questions.</p>
+<h4 id="understand-relationships">Understand Relationships<a class="headerlink" href="#understand-relationships" title="Permanent link">&para;</a></h4>
+<p>Relationships define how tables connect and allow filtering, grouping, and aggregation across multiple tables. In a star schema, fact tables are connected to dimension tables through shared keys such as CustomerKey.</p>
+<p>Key concepts:</p>
+<ul>
+<li>Cardinality: Usually many-to-one, where many fact records relate to one dimension record.</li>
+<li>Cross-filter Direction: Typically single direction, where dimension tables filter fact tables for better performance and predictable results.</li>
+</ul>
+<p>By defining relationships once, users no longer need to manually write JOINs, and tools like Power BI, Copilot, and Fabric IQ can automatically understand how data should be connected.</p>
+<h4 id="standardize-data-access-with-views-and-measures">Standardize Data Access with Views and Measures<a class="headerlink" href="#standardize-data-access-with-views-and-measures" title="Permanent link">&para;</a></h4>
+<p>After cleaning and modeling your warehouse data, the next step is to provide consumers with a consistent and reliable way to access data and perform calculations.</p>
+<p>Without standardization, different teams may:</p>
+<ul>
+<li>Create their own joins between tables</li>
+<li>Apply different filters</li>
+<li>Use different calculation logic</li>
+<li>Produce conflicting reports and metrics</li>
+</ul>
+<p>To solve this problem, Fabric warehouses use Views and Measures.</p>
+<h4 id="views-standardized-access-for-t-sql-users">Views: Standardized Access for T-SQL Users<a class="headerlink" href="#views-standardized-access-for-t-sql-users" title="Permanent link">&para;</a></h4>
+<p>A View is a reusable T-SQL query that presents data as if it were a table.</p>
+<p>Views encapsulate:</p>
+<ul>
+<li>Join logic</li>
+<li>Filtering rules</li>
+<li>Column selections</li>
+<li>Business rules</li>
+</ul>
+<p>Instead of querying multiple tables directly, users can query a view that already contains the required logic.</p>
+<h5 id="example_8">Example<a class="headerlink" href="#example_8" title="Permanent link">&para;</a></h5>
+<p>A sales reporting view might:</p>
+<ul>
+<li>Join FactSales with customer, product, and date dimensions</li>
+<li>Filter only completed orders</li>
+<li>Expose only the columns needed for reporting</li>
+</ul>
+<p>This provides every analyst with the same trusted starting point.</p>
+<h5 id="benefits-of-views">Benefits of Views<a class="headerlink" href="#benefits-of-views" title="Permanent link">&para;</a></h5>
+<ul>
+<li>Consistent query results across teams</li>
+<li>Reduced complexity for report developers</li>
+<li>Centralized business logic</li>
+<li>Protection from changes in underlying tables</li>
+<li>Stable data sources for reports and dashboards</li>
+</ul>
+<p>Rather than connecting reports directly to base tables that may evolve over time, reports can connect to views that maintain a consistent structure.</p>
+<hr />
+<h3 id="measures-standardized-business-calculations">Measures: Standardized Business Calculations<a class="headerlink" href="#measures-standardized-business-calculations" title="Permanent link">&para;</a></h3>
+<p>A Measure is a reusable DAX calculation that defines how business metrics are calculated.</p>
+<p>Measures are created in the warehouse Model View and can perform calculations such as:</p>
+<ul>
+<li>Totals</li>
+<li>Counts</li>
+<li>Averages</li>
+<li>Percentages</li>
+<li>Ratios</li>
+</ul>
+<h4 id="example_9">Example<a class="headerlink" href="#example_9" title="Permanent link">&para;</a></h4>
+<p>A Total Sales measure might calculate:</p>
+<div class="language-DAX highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Total Sales = SUM(FactSales[SalesAmount])
+</span></code></pre></div>
+<p>Every report that uses this measure will calculate total sales in exactly the same way.</p>
+<h4 id="benefits-of-measures">Benefits of Measures<a class="headerlink" href="#benefits-of-measures" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Consistent business metrics across reports</li>
+<li>Centralized calculation logic</li>
+<li>Reduced duplication of formulas</li>
+<li>Easier maintenance</li>
+<li>Improved trust in reported numbers</li>
+</ul>
+<p>If the business changes how revenue should be calculated, you update the measure once rather than modifying every report individually.</p>
+<h4 id="views-vs-measures">Views vs Measures<a class="headerlink" href="#views-vs-measures" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Views</th>
+<th>Measures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Technology</td>
+<td>T-SQL</td>
+<td>DAX</td>
+</tr>
+<tr>
+<td>Purpose</td>
+<td>Standardize data access</td>
+<td>Standardize business calculations</td>
+</tr>
+<tr>
+<td>Used By</td>
+<td>SQL users and applications</td>
+<td>Power BI reports and dashboards</td>
+</tr>
+<tr>
+<td>Logic Includes</td>
+<td>Joins, filters, column selection</td>
+<td>Aggregations and calculations</td>
+</tr>
+<tr>
+<td>Benefit</td>
+<td>Consistent querying</td>
+<td>Consistent metrics</td>
+</tr>
+</tbody>
+</table>
+<p>Together, views and measures create a single source of truth for both data access and business calculations.</p>
+<hr />
+<h3 id="create-a-semantic-model-for-power-bi-reporting">Create a Semantic Model for Power BI Reporting<a class="headerlink" href="#create-a-semantic-model-for-power-bi-reporting" title="Permanent link">&para;</a></h3>
+<p>Once the warehouse contains:</p>
+<ul>
+<li>Clean and transformed data</li>
+<li>Fact and dimension tables</li>
+<li>Defined relationships</li>
+<li>Standardized views</li>
+<li>Reusable measures</li>
+</ul>
+<p>it is ready for reporting and analytics.</p>
+<p>Users who work directly with SQL can continue querying the warehouse. However, for Power BI reporting and dashboard development, the next step is to create a Semantic Model.</p>
+<p>A semantic model provides a business-friendly layer that Power BI uses to understand:</p>
+<ul>
+<li>Tables</li>
+<li>Relationships</li>
+<li>Measures</li>
+<li>Business definitions</li>
+</ul>
+<p>This allows report authors to build visualizations without needing to understand the underlying warehouse structure.</p>
+<h4 id="direct-lake-mode">Direct Lake Mode<a class="headerlink" href="#direct-lake-mode" title="Permanent link">&para;</a></h4>
+<p>Semantic models built from a Fabric Warehouse use Direct Lake Mode.</p>
+<p>Unlike traditional Power BI Import Mode, Direct Lake does not copy data into Power BI storage.</p>
+<h5 id="traditional-import-mode">Traditional Import Mode<a class="headerlink" href="#traditional-import-mode" title="Permanent link">&para;</a></h5>
+<p>Warehouse → Import Data → Power BI Memory</p>
+<p>Characteristics:</p>
+<ul>
+<li>Data is duplicated</li>
+<li>Scheduled refreshes are required</li>
+<li>Additional storage is consumed</li>
+<li>Data can become stale between refreshes</li>
+</ul>
+<h5 id="direct-lake-mode_1">Direct Lake Mode<a class="headerlink" href="#direct-lake-mode_1" title="Permanent link">&para;</a></h5>
+<p>Warehouse (OneLake) → Power BI</p>
+<p>Characteristics:</p>
+<ul>
+<li>Reads data directly from OneLake</li>
+<li>No data duplication</li>
+<li>No scheduled refresh required</li>
+<li>Near real-time access to warehouse data</li>
+<li>Reduced storage and processing overhead</li>
+</ul>
+<p>Because Power BI reads directly from OneLake Parquet files, reports always reflect the latest available warehouse data while maintaining high query performance.</p>
+<hr />
+<h3 id="secure-and-monitor-a-microsoft-fabric-data-warehouse">Secure and Monitor a Microsoft Fabric Data Warehouse<a class="headerlink" href="#secure-and-monitor-a-microsoft-fabric-data-warehouse" title="Permanent link">&para;</a></h3>
+<p>Security and monitoring are essential for managing a data warehouse. Microsoft Fabric provides multiple layers of security to control access to data and monitoring tools to help track performance, identify issues, and understand usage patterns.</p>
+<h4 id="security-in-fabric-data-warehouse">Security in Fabric Data Warehouse<a class="headerlink" href="#security-in-fabric-data-warehouse" title="Permanent link">&para;</a></h4>
+<p>Fabric implements security at multiple levels, from workspace access to individual rows and columns within tables. This layered approach enables organizations to balance data accessibility with governance and compliance requirements.</p>
+<h4 id="workspace-roles">Workspace Roles<a class="headerlink" href="#workspace-roles" title="Permanent link">&para;</a></h4>
+<p>Workspaces are the primary organizational unit in Fabric, and workspace roles provide the first layer of access control.</p>
+<p>Assign users based on their responsibilities:</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Admin</td>
+<td>Full control over workspace and items</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Can create, edit, and manage content</td>
+</tr>
+<tr>
+<td>Contributor</td>
+<td>Can create and modify content</td>
+</tr>
+<tr>
+<td>Viewer</td>
+<td>Can view content but cannot make changes</td>
+</tr>
+</tbody>
+</table>
+<p>Workspace roles determine what users can do within the workspace but don't necessarily control access to specific warehouse objects.</p>
+<h4 id="item-permissions">Item Permissions<a class="headerlink" href="#item-permissions" title="Permanent link">&para;</a></h4>
+<p>In addition to workspace roles, you can grant permissions directly on individual warehouses.</p>
+<p>This allows you to share a specific warehouse without granting access to the entire workspace.</p>
+<h5 id="available-permissions">Available Permissions<a class="headerlink" href="#available-permissions" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read</td>
+<td>Allows connection through the SQL Analytics Endpoint</td>
+</tr>
+<tr>
+<td>ReadData</td>
+<td>Allows reading data from warehouse tables and views</td>
+</tr>
+<tr>
+<td>ReadAll</td>
+<td>Allows access to underlying OneLake Parquet files</td>
+</tr>
+</tbody>
+</table>
+<p>Important: Users must have at least Read permission to connect to the SQL Analytics Endpoint.</p>
+<h4 id="granular-sql-security">Granular SQL Security<a class="headerlink" href="#granular-sql-security" title="Permanent link">&para;</a></h4>
+<p>Fabric Data Warehouse supports advanced T-SQL security features that allow fine-grained control over data access.</p>
+<h5 id="object-level-security-ols">Object-Level Security (OLS)<a class="headerlink" href="#object-level-security-ols" title="Permanent link">&para;</a></h5>
+<p>Controls access to specific database objects such as:</p>
+<ul>
+<li>Tables</li>
+<li>Views</li>
+<li>Stored Procedures</li>
+</ul>
+<p>This allows different users or teams to access only the objects relevant to them.</p>
+<h5 id="row-level-security-rls">Row-Level Security (RLS)<a class="headerlink" href="#row-level-security-rls" title="Permanent link">&para;</a></h5>
+<p>Restricts which rows a user can view.</p>
+<p>For example:</p>
+<ul>
+<li>Regional managers see only data for their region.</li>
+<li>Sales representatives see only their own customers.</li>
+</ul>
+<p>RLS works by applying filtering predicates similar to SQL WHERE clauses.</p>
+<h5 id="column-level-security-cls">Column-Level Security (CLS)<a class="headerlink" href="#column-level-security-cls" title="Permanent link">&para;</a></h5>
+<p>Restricts access to specific columns.</p>
+<p>Example:</p>
+<table>
+<thead>
+<tr>
+<th>User Type</th>
+<th>Accessible Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HR Manager</td>
+<td>Name, Salary, Department</td>
+</tr>
+<tr>
+<td>Department Manager</td>
+<td>Name, Department</td>
+</tr>
+<tr>
+<td>Analyst</td>
+<td>Name, Department</td>
+</tr>
+</tbody>
+</table>
+<p>Sensitive columns remain hidden from unauthorized users.</p>
+<h5 id="dynamic-data-masking">Dynamic Data Masking<a class="headerlink" href="#dynamic-data-masking" title="Permanent link">&para;</a></h5>
+<p>Masks sensitive information while keeping the underlying data unchanged.</p>
+<p>Common use cases include:</p>
+<ul>
+<li>Email addresses</li>
+<li>Phone numbers</li>
+<li>Credit card numbers</li>
+<li>Account numbers</li>
+</ul>
+<p>Example:</p>
+<p><strong>Actual Value:</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>john.smith@company.com
+</span></code></pre></div>
+<p><strong>Masked Value:</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>j***@company.com
+</span></code></pre></div>
+<p>This protects sensitive data from non-privileged users.</p>
+<h4 id="why-security-matters">Why Security Matters<a class="headerlink" href="#why-security-matters" title="Permanent link">&para;</a></h4>
+<p>Security policies help organizations:</p>
+<ul>
+<li>Meet regulatory requirements</li>
+<li>Protect sensitive information</li>
+<li>Enforce governance standards</li>
+<li>Support secure self-service analytics</li>
+<li>Ensure Copilot and AI-powered tools only access authorized data</li>
+</ul>
+<p>These controls are enforced regardless of how the data is accessed, whether through SQL queries, reports, dashboards, or AI experiences.</p>
+<hr />
+<h3 id="monitoring-a-fabric-data-warehouse">Monitoring a Fabric Data Warehouse<a class="headerlink" href="#monitoring-a-fabric-data-warehouse" title="Permanent link">&para;</a></h3>
+<p>Monitoring helps administrators:</p>
+<ul>
+<li>Identify performance bottlenecks</li>
+<li>Track resource usage</li>
+<li>Optimize query performance</li>
+<li>Understand user activity</li>
+</ul>
+<p>Fabric provides both historical and real-time monitoring capabilities.</p>
+<h4 id="query-insights">Query Insights<a class="headerlink" href="#query-insights" title="Permanent link">&para;</a></h4>
+<p>Query Insights provides historical performance information for warehouse workloads.</p>
+<p>Key features:</p>
+<ul>
+<li>Stores query history for 30 days</li>
+<li>Identifies long-running queries</li>
+<li>Tracks performance trends over time</li>
+<li>Highlights resource-intensive workloads</li>
+</ul>
+<h5 id="query-insights-views">Query Insights Views<a class="headerlink" href="#query-insights-views" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>View</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>queryinsights.exec_requests_history</td>
+<td>Information about completed SQL requests</td>
+</tr>
+<tr>
+<td>queryinsights.long_running_queries</td>
+<td>Queries ranked by execution time</td>
+</tr>
+<tr>
+<td>queryinsights.exec_sessions_history</td>
+<td>Information about completed user sessions</td>
+</tr>
+</tbody>
+</table>
+<p>These views help administrators analyze historical performance and troubleshoot issues.</p>
+<h4 id="dynamic-management-views-dmvs">Dynamic Management Views (DMVs)<a class="headerlink" href="#dynamic-management-views-dmvs" title="Permanent link">&para;</a></h4>
+<p>For real-time monitoring, Fabric supports Dynamic Management Views (DMVs).</p>
+<p>DMVs allow administrators to monitor:</p>
+<ul>
+<li>Active sessions</li>
+<li>Running queries</li>
+<li>Current connections</li>
+<li>Resource consumption</li>
+</ul>
+<h5 id="example-view-running-queries">Example: View Running Queries<a class="headerlink" href="#example-view-running-queries" title="Permanent link">&para;</a></h5>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">SELECT</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="n">request_id</span><span class="p">,</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="n">session_id</span><span class="p">,</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="n">start_time</span><span class="p">,</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">    </span><span class="n">total_elapsed_time</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="k">FROM</span><span class="w"> </span><span class="n">sys</span><span class="p">.</span><span class="n">dm_exec_requests</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;running&#39;</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">total_elapsed_time</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</span></code></pre></div>
+<p>This query returns currently running requests and helps identify queries consuming excessive resources.</p>
+<h4 id="managing-long-running-queries">Managing Long-Running Queries<a class="headerlink" href="#managing-long-running-queries" title="Permanent link">&para;</a></h4>
+<p>In some situations, a query may run longer than expected and consume excessive resources.</p>
+<p>Workspace Admins can:</p>
+<ul>
+<li>View all running queries</li>
+<li>Investigate performance issues</li>
+<li>Terminate problematic sessions using the KILL command</li>
+</ul>
+<h5 id="role-based-visibility">Role-Based Visibility<a class="headerlink" href="#role-based-visibility" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Can View Other Users' Queries</th>
+<th>Can Kill Sessions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Admin</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Contributor</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Viewer</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Members, Contributors, and Viewers can see only their own sessions and query activity.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="#" target="_blank" rel="noopener" title="" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="#" target="_blank" rel="noopener" title="" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

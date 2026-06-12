@@ -1,0 +1,156 @@
+/* --- Premium Minimal Design System --- */
+
+:root, [data-md-color-accent="deep-purple"] {
+  --md-primary-fg-color: #ffffff;
+  --md-primary-fg-color--transparent: #ffffffcc;
+  --md-primary-bg-color: #0f172a;
+  --md-accent-fg-color: #3b82f6 !important;
+  --md-accent-fg-color--transparent: rgba(59, 130, 246, 0.1) !important;
+
+  /* Font smoothing and typography overrides */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Slate (dark theme) variable adjustments */
+[data-md-color-scheme="slate"], [data-md-color-scheme="slate"][data-md-color-accent="deep-purple"] {
+  --md-primary-fg-color: #0f172a;
+  --md-primary-fg-color--transparent: rgba(15, 23, 42, 0.8);
+  --md-accent-fg-color: #60a5fa !important;
+  --md-accent-fg-color--transparent: rgba(96, 165, 250, 0.1) !important;
+}
+
+/* --- Layout & Sidebar Removal --- */
+
+/* Completely hide the left navigation sidebar */
+.md-sidebar--primary {
+  display: none !important;
+}
+
+/* Center main content container for clean readability */
+.md-content {
+  max-width: 46rem !important;
+  margin: 0 auto !important;
+}
+
+/* Ensure container centers content appropriately on large viewports */
+@media screen and (min-width: 60em) {
+  .md-main__inner {
+    display: flex;
+    justify-content: center;
+    max-width: 70rem;
+    margin: 0 auto;
+  }
+
+  /* Retain the TOC sidebar on the right but styled cleanly */
+  .md-sidebar--secondary {
+    margin-left: 2rem;
+    width: 14rem;
+  }
+}
+
+/* --- Premium Header & Navigation --- */
+
+/* Glassmorphism Header */
+.md-header {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background-color: rgba(255, 255, 255, 0.8) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  color: #1e293b !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-md-color-scheme="slate"] .md-header {
+  background-color: rgba(15, 23, 42, 0.8) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f8fafc !important;
+}
+
+/* Header text links and icons */
+.md-header__button {
+  color: inherit !important;
+}
+
+.md-header__title {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* --- Elegant Typography & Elements --- */
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: #0f172a;
+}
+
+[data-md-color-scheme="slate"] h1,
+[data-md-color-scheme="slate"] h2,
+[data-md-color-scheme="slate"] h3,
+[data-md-color-scheme="slate"] h4 {
+  color: #f8fafc;
+}
+
+/* Animated links */
+.md-content a:not(.md-content__button) {
+  color: var(--md-accent-fg-color);
+  font-weight: 550;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.md-content a:not(.md-content__button)::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1.5px;
+  bottom: -1px;
+  left: 0;
+  background-color: var(--md-accent-fg-color);
+  transform-origin: bottom right;
+  transition: transform 0.25s ease-out;
+}
+
+.md-content a:not(.md-content__button):hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Minimalist Admonitions (Info boxes) */
+.md-typeset .admonition {
+  border-left-width: 3px !important;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02) !important;
+  background-color: #f8fafc;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .admonition {
+  background-color: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Modernized Card Lists / Links (like the modules in index.md) */
+.md-typeset ol li {
+  margin-bottom: 0.5rem;
+}
+
+/* Hover effects for task lists and links */
+.md-typeset .task-list-item {
+  transition: transform 0.2s ease;
+}
+
+.md-typeset .task-list-item:hover {
+  transform: translateX(4px);
+}
+
+/* Hide the auto-generated H1 page title (filename) at the top of topics */
+.md-content__inner>h1:first-child {
+  display: none !important;
+}

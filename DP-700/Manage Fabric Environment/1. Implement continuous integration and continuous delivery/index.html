@@ -1,0 +1,815 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Professional learning platform for Microsoft DP-700 — Implementing Data Engineering Solutions Using Microsoft Fabric">
+      
+      
+        <meta name="author" content="Learning Hub">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>1. Implement continuous integration and continuous delivery - DP-700 Fabric Data Engineer Associate</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20448%20512%22%3E%3C%21--%21%20Font%20Awesome%20Free%207.1.0%20by%20%40fontawesome%20-%20https%3A//fontawesome.com%20License%20-%20https%3A//fontawesome.com/license/free%20%28Icons%3A%20CC%20BY%204.0%2C%20Fonts%3A%20SIL%20OFL%201.1%2C%20Code%3A%20MIT%20License%29%20Copyright%202025%20Fonticons%2C%20Inc.--%3E%3Cpath%20d%3D%22M64%20480c-35.3%200-64-28.7-64-64V96c0-35.3%2028.7-64%2064-64h320c35.3%200%2064%2028.7%2064%2064v213.5c0%2017-6.7%2033.3-18.7%2045.3L322.7%20461.3c-12%2012-28.3%2018.7-45.3%2018.7zm325.5-176H296c-13.3%200-24%2010.7-24%2024v93.5z%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20384%20512%22%3E%3C%21--%21%20Font%20Awesome%20Free%207.1.0%20by%20%40fontawesome%20-%20https%3A//fontawesome.com%20License%20-%20https%3A//fontawesome.com/license/free%20%28Icons%3A%20CC%20BY%204.0%2C%20Fonts%3A%20SIL%20OFL%201.1%2C%20Code%3A%20MIT%20License%29%20Copyright%202025%20Fonticons%2C%20Inc.--%3E%3Cpath%20d%3D%22M292.9%20384c7.3-22.3%2021.9-42.5%2038.4-59.9C364%20289.7%20384%20243.2%20384%20192%20384%2086%20298%200%20192%200S0%2086%200%20192c0%2051.2%2020%2097.7%2052.7%20132.1%2016.5%2017.4%2031.2%2037.6%2038.4%2059.9h201.7zm-4.9%2048H96v16c0%2044.2%2035.8%2080%2080%2080h32c44.2%200%2080-35.8%2080-80zM184%20112c-39.8%200-72%2032.2-72%2072%200%2013.3-10.7%2024-24%2024s-24-10.7-24-24c0-66.3%2053.7-120%20120-120%2013.3%200%2024%2010.7%2024%2024s-10.7%2024-24%2024%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3C%21--%21%20Font%20Awesome%20Free%207.1.0%20by%20%40fontawesome%20-%20https%3A//fontawesome.com%20License%20-%20https%3A//fontawesome.com/license/free%20%28Icons%3A%20CC%20BY%204.0%2C%20Fonts%3A%20SIL%20OFL%201.1%2C%20Code%3A%20MIT%20License%29%20Copyright%202025%20Fonticons%2C%20Inc.--%3E%3Cpath%20d%3D%22M256%200c14.7%200%2028.2%208.1%2035.2%2021l216%20400c6.7%2012.4%206.4%2027.4-.8%2039.5S486.1%20480%20472%20480H40c-14.1%200-27.2-7.4-34.4-19.5s-7.5-27.1-.8-39.5l216-400c7-12.9%2020.5-21%2035.2-21m0%20352a32%2032%200%201%200%200%2064%2032%2032%200%201%200%200-64m0-192c-18.2%200-32.7%2015.5-31.4%2033.7l7.4%20104c.9%2012.5%2011.4%2022.3%2023.9%2022.3%2012.6%200%2023-9.7%2023.9-22.3l7.4-104c1.3-18.2-13.1-33.7-31.4-33.7z%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20448%20512%22%3E%3C%21--%21%20Font%20Awesome%20Free%207.1.0%20by%20%40fontawesome%20-%20https%3A//fontawesome.com%20License%20-%20https%3A//fontawesome.com/license/free%20%28Icons%3A%20CC%20BY%204.0%2C%20Fonts%3A%20SIL%20OFL%201.1%2C%20Code%3A%20MIT%20License%29%20Copyright%202025%20Fonticons%2C%20Inc.--%3E%3Cpath%20d%3D%22M288%200H128c-17.7%200-32%2014.3-32%2032s14.3%2032%2032%2032v151.5L7.5%20426.3C2.6%20435%200%20444.7%200%20454.7%200%20486.4%2025.6%20512%2057.3%20512h333.4c31.6%200%2057.3-25.6%2057.3-57.3%200-10-2.6-19.8-7.5-28.4L320%20215.5V64c17.7%200%2032-14.3%2032-32S337.7%200%20320%200zm-96%20215.5V64h64v151.5c0%2011.1%202.9%2022.1%208.4%2031.8L306%20320H142l41.6-72.7c5.5-9.7%208.4-20.6%208.4-31.8%22/%3E%3C/svg%3E');}</style>
+
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#understanding-continuous-integration-and-continuous-delivery-cicd" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="DP-700 Fabric Data Engineer Associate" class="md-header__button md-logo" aria-label="DP-700 Fabric Data Engineer Associate" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            DP-700 Fabric Data Engineer Associate
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1. Implement continuous integration and continuous delivery
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="deep-purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="deep-purple"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="DP-700 Fabric Data Engineer Associate" class="md-nav__button md-logo" aria-label="DP-700 Fabric Data Engineer Associate" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg>
+
+    </a>
+    DP-700 Fabric Data Engineer Associate
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#understanding-continuous-integration-and-continuous-delivery-cicd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Understanding Continuous Integration and Continuous Delivery (CI/CD)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-cicd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is CI/CD?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#continuous-integration-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Continuous Integration (CI)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#continuous-delivery-cd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Continuous Delivery (CD)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#continuous-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Continuous Deployment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cicd-in-microsoft-fabric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CI/CD in Microsoft Fabric
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implement-version-control-and-git-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implement Version Control and Git Integration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#git-integration-in-fabric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Git Integration in Fabric
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connect-a-fabric-workspace-to-git" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connect a Fabric Workspace to Git
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synchronize-workspace-and-git" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synchronize Workspace and Git
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#branching-best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Branching Best Practices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#development-workflow-using-branches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Development Workflow Using Branches
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deployment-pipelines-in-microsoft-fabric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deployment Pipelines in Microsoft Fabric
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-are-deployment-pipelines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What are Deployment Pipelines?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-a-deployment-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a Deployment Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deploy-content-between-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deploy Content Between Stages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#using-deployment-pipelines-with-git" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using Deployment Pipelines with Git
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommended-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended Workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>1. Implement continuous integration and continuous delivery</h1>
+
+<h3 id="understanding-continuous-integration-and-continuous-delivery-cicd">Understanding Continuous Integration and Continuous Delivery (CI/CD)<a class="headerlink" href="#understanding-continuous-integration-and-continuous-delivery-cicd" title="Permanent link">&para;</a></h3>
+<p>When multiple developers work on different parts of a Microsoft Fabric environment, it's best to use separate development environments. Before publishing changes, teams must ensure that new updates don't break existing functionality and that all code changes are properly tracked and recoverable.<br />
+Microsoft Fabric includes built-in Continuous Integration and Continuous Delivery (CI/CD) capabilities to support this process.</p>
+<h3 id="what-is-cicd">What is CI/CD?<a class="headerlink" href="#what-is-cicd" title="Permanent link">&para;</a></h3>
+<p>CI/CD is a development approach where code changes from multiple developers are frequently integrated, tested, and deployed through automated processes.</p>
+<p>This helps teams:</p>
+<ul>
+<li>Deliver features faster</li>
+<li>Reduce bugs and conflicts</li>
+<li>Improve collaboration</li>
+<li>Maintain stable deployments</li>
+</ul>
+<h3 id="continuous-integration-ci">Continuous Integration (CI)<a class="headerlink" href="#continuous-integration-ci" title="Permanent link">&para;</a></h3>
+<p>Continuous Integration (CI) is the practice of frequently merging code changes into a shared repository.</p>
+<p>Instead of working separately for long periods, developers commit smaller changes regularly. Automated build and testing processes then validate the code.</p>
+<h4 id="benefits-of-ci">Benefits of CI<a class="headerlink" href="#benefits-of-ci" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Detects bugs earlier</li>
+<li>Reduces merge conflicts</li>
+<li>Improves code quality</li>
+<li>Speeds up development</li>
+</ul>
+<h4 id="ci-workflow">CI Workflow<a class="headerlink" href="#ci-workflow" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Developers make code changes</li>
+<li>Changes are committed to a shared branch</li>
+<li>Automated builds and tests run</li>
+<li>Issues are identified and fixed quickly</li>
+</ul>
+<hr />
+<h3 id="continuous-delivery-cd">Continuous Delivery (CD)<a class="headerlink" href="#continuous-delivery-cd" title="Permanent link">&para;</a></h3>
+<p>Continuous Delivery happens after Continuous Integration.</p>
+<p>Once code passes CI checks, it's deployed to a staging or testing environment where additional automated testing is performed before production release.</p>
+<h4 id="benefits-of-cd">Benefits of CD<a class="headerlink" href="#benefits-of-cd" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Faster and safer releases</li>
+<li>More reliable deployments</li>
+<li>Reduced manual effort</li>
+</ul>
+<h3 id="continuous-deployment">Continuous Deployment<a class="headerlink" href="#continuous-deployment" title="Permanent link">&para;</a></h3>
+<p>Continuous Deployment automatically releases updates to production after all automated tests pass successfully.</p>
+<p>This enables faster delivery with minimal manual intervention.</p>
+<hr />
+<h3 id="cicd-in-microsoft-fabric">CI/CD in Microsoft Fabric<a class="headerlink" href="#cicd-in-microsoft-fabric" title="Permanent link">&para;</a></h3>
+<p>Microsoft Fabric supports CI/CD using the following components:</p>
+<h4 id="git-integration">Git Integration<a class="headerlink" href="#git-integration" title="Permanent link">&para;</a></h4>
+<p>Git provides:</p>
+<ul>
+<li>Version control</li>
+<li>Branch-based collaboration</li>
+<li>Code history tracking</li>
+</ul>
+<h4 id="deployment-pipelines">Deployment Pipelines<a class="headerlink" href="#deployment-pipelines" title="Permanent link">&para;</a></h4>
+<p>Deployment pipelines help move code changes across environments such as:</p>
+<ul>
+<li>Development</li>
+<li>Testing</li>
+<li>Production</li>
+</ul>
+<h4 id="fabric-rest-apis">Fabric REST APIs<a class="headerlink" href="#fabric-rest-apis" title="Permanent link">&para;</a></h4>
+<p>REST APIs allow automation of CI/CD tasks, including deployments and environment management.</p>
+<hr />
+<h3 id="implement-version-control-and-git-integration">Implement Version Control and Git Integration<a class="headerlink" href="#implement-version-control-and-git-integration" title="Permanent link">&para;</a></h3>
+<p>To support Continuous Integration (CI), developers frequently merge code changes into a shared repository using version control systems such as GitHub or Azure DevOps.<br />
+Version control helps teams:</p>
+<ul>
+<li>Track code changes over time</li>
+<li>Collaborate efficiently</li>
+<li>Manage different code versions</li>
+<li>Revert to previous versions if needed</li>
+</ul>
+<p>Microsoft Fabric supports GitHub and Azure DevOps integration at the workspace level, allowing Fabric items to be versioned and synchronized with Git repositories.</p>
+<hr />
+<h3 id="git-integration-in-fabric">Git Integration in Fabric<a class="headerlink" href="#git-integration-in-fabric" title="Permanent link">&para;</a></h3>
+<p>A Fabric workspace is a shared environment where changes affect all workspace users. Because of this, developers should work in isolated environments instead of directly modifying shared workspaces.</p>
+<p>A recommended approach is:</p>
+<ul>
+<li>Create a personal or isolated development workspace</li>
+<li>Connect the workspace to a Git branch</li>
+<li>Develop and test changes independently</li>
+<li>Commit changes back to Git</li>
+<li>Merge updates into the main branch through Pull Requests (PRs)</li>
+</ul>
+<h3 id="connect-a-fabric-workspace-to-git">Connect a Fabric Workspace to Git<a class="headerlink" href="#connect-a-fabric-workspace-to-git" title="Permanent link">&para;</a></h3>
+<h4 id="step-1-set-up-a-git-repository">Step 1: Set Up a Git Repository<a class="headerlink" href="#step-1-set-up-a-git-repository" title="Permanent link">&para;</a></h4>
+<p>Create a repository in:</p>
+<ul>
+<li>GitHub</li>
+<li>Azure DevOps</li>
+</ul>
+<p>The repository acts as the central location for storing and managing code.</p>
+<h4 id="step-2-connect-the-workspace">Step 2: Connect the Workspace<a class="headerlink" href="#step-2-connect-the-workspace" title="Permanent link">&para;</a></h4>
+<p>Inside Fabric workspace settings:</p>
+<ul>
+<li>Open Git Integration</li>
+<li>Connect the workspace to a repository</li>
+<li>Select or create a Git branch</li>
+</ul>
+<p>Fabric then synchronizes content between the workspace and the selected branch.</p>
+<hr />
+<h3 id="synchronize-workspace-and-git">Synchronize Workspace and Git<a class="headerlink" href="#synchronize-workspace-and-git" title="Permanent link">&para;</a></h3>
+<p>Fabric provides Git status indicators that show differences between the workspace and repository.</p>
+<p>You can synchronize changes in two ways:</p>
+<h4 id="commit-workspace-changes">Commit Workspace Changes<a class="headerlink" href="#commit-workspace-changes" title="Permanent link">&para;</a></h4>
+<p>When you modify items in the workspace:</p>
+<ul>
+<li>Use the Changes option in Source Control</li>
+<li>Commit updates to the Git branch</li>
+</ul>
+<h4 id="pull-updates-from-git">Pull Updates from Git<a class="headerlink" href="#pull-updates-from-git" title="Permanent link">&para;</a></h4>
+<p>When new commits exist in Git:</p>
+<ul>
+<li>Use the Updates option</li>
+<li>Sync the latest repository changes into the workspace</li>
+</ul>
+<h3 id="branching-best-practices">Branching Best Practices<a class="headerlink" href="#branching-best-practices" title="Permanent link">&para;</a></h3>
+<p>To avoid affecting shared workspaces:</p>
+<ul>
+<li>Use isolated workspaces</li>
+<li>Develop in dedicated feature branches</li>
+<li>Avoid direct development in the main branch</li>
+</ul>
+<p>This allows multiple developers to work independently without conflicts.</p>
+<hr />
+<h3 id="development-workflow-using-branches">Development Workflow Using Branches<a class="headerlink" href="#development-workflow-using-branches" title="Permanent link">&para;</a></h3>
+<h4 id="using-an-isolated-workspace">Using an Isolated Workspace<a class="headerlink" href="#using-an-isolated-workspace" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Connect a development workspace to the main branch</li>
+<li>Create a new branch using Branch out to new workspace</li>
+<li>Associate the branch with a separate workspace</li>
+<li>Develop and test changes independently</li>
+<li>Commit changes to the feature branch</li>
+<li>Create a Pull Request (PR) in Git</li>
+<li>Merge the PR into the main branch</li>
+<li>Sync the updated main branch back to the shared workspace</li>
+</ul>
+<h4 id="development-using-client-tools">Development Using Client Tools<a class="headerlink" href="#development-using-client-tools" title="Permanent link">&para;</a></h4>
+<p>Developers can also work using tools like:</p>
+<ul>
+<li>Power BI Desktop</li>
+<li>VS Code</li>
+</ul>
+<p>Typical workflow:</p>
+<ul>
+<li>Connect the workspace to the main branch</li>
+<li>Clone the repository locally</li>
+<li>Make and test changes locally</li>
+<li>Push changes to the remote repository</li>
+<li>Connect the feature branch to a separate workspace for testing</li>
+<li>Create and merge a Pull Request</li>
+<li>Sync the latest changes into the shared workspace</li>
+</ul>
+<hr />
+<h3 id="deployment-pipelines-in-microsoft-fabric">Deployment Pipelines in Microsoft Fabric<a class="headerlink" href="#deployment-pipelines-in-microsoft-fabric" title="Permanent link">&para;</a></h3>
+<p>Deployment pipelines support a Continuous Integration and Continuous Deployment (CI/CD) approach by enabling content to move through Development, Test, and Production environments in a controlled and automated manner.<br />
+They help ensure content is properly tested and validated before reaching end users.</p>
+<h3 id="what-are-deployment-pipelines">What are Deployment Pipelines?<a class="headerlink" href="#what-are-deployment-pipelines" title="Permanent link">&para;</a></h3>
+<p>Fabric deployment pipelines allow you to deploy and manage Fabric items across multiple environments, such as:</p>
+<ul>
+<li>Development</li>
+<li>Test</li>
+<li>Production</li>
+</ul>
+<p>This enables teams to develop, validate, and release content safely while maintaining consistency across environments.</p>
+<hr />
+<h3 id="create-a-deployment-pipeline">Create a Deployment Pipeline<a class="headerlink" href="#create-a-deployment-pipeline" title="Permanent link">&para;</a></h3>
+<p>You can create a deployment pipeline from:</p>
+<ul>
+<li>Workspaces → Deployment Pipelines</li>
+<li>Create Deployment Pipeline option within a workspace</li>
+</ul>
+<h4 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Open Workspaces and select Deployment Pipelines</li>
+<li>Select New Pipeline</li>
+<li>Enter a pipeline name and select Next</li>
+<li>Define and name the pipeline stages</li>
+<li>Select Create and Continue</li>
+<li>Assign a workspace to each stage</li>
+<li>Save the configuration</li>
+</ul>
+<p>The pipeline is now ready for content deployment.</p>
+<hr />
+<h3 id="deploy-content-between-stages">Deploy Content Between Stages<a class="headerlink" href="#deploy-content-between-stages" title="Permanent link">&para;</a></h3>
+<p>Deployment pipelines copy content from one stage to another, typically:</p>
+<ul>
+<li>Development → Test → Production</li>
+</ul>
+<h5 id="steps_1">Steps<a class="headerlink" href="#steps_1" title="Permanent link">&para;</a></h5>
+<ul>
+<li>Select the target stage</li>
+<li>Choose the source stage from Deploy From</li>
+<li>Select Deploy</li>
+</ul>
+<p>The deployment process copies workspace content from the source stage to the target stage.</p>
+<hr />
+<h3 id="using-deployment-pipelines-with-git">Using Deployment Pipelines with Git<a class="headerlink" href="#using-deployment-pipelines-with-git" title="Permanent link">&para;</a></h3>
+<p>Deployment pipelines work alongside Git integration to provide both version control and controlled deployments.</p>
+<p>A common best practice is:</p>
+<ul>
+<li>Connect only the Development workspace to Git</li>
+<li>Use Git for source control and collaboration</li>
+<li>Use deployment pipelines to promote content to Test and Production</li>
+</ul>
+<p>This approach reduces synchronization conflicts and keeps deployment management simple.</p>
+<hr />
+<h3 id="recommended-workflow">Recommended Workflow<a class="headerlink" href="#recommended-workflow" title="Permanent link">&para;</a></h3>
+<h4 id="development-stage">Development Stage<a class="headerlink" href="#development-stage" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Connect the Development workspace to a Git repository</li>
+<li>Create and modify content</li>
+<li>Commit changes to Git through Source Control</li>
+</ul>
+<h4 id="deployment-stage">Deployment Stage<a class="headerlink" href="#deployment-stage" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Use deployment pipelines to move content from Development to Test</li>
+<li>Validate and test the content</li>
+<li>Deploy approved content from Test to Production</li>
+</ul>
+<p>This workflow combines Git-based version control with structured environment promotion, providing a reliable CI/CD process in Microsoft Fabric.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="#" target="_blank" rel="noopener" title="" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="#" target="_blank" rel="noopener" title="" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
